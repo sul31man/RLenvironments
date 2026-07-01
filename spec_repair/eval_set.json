@@ -1,0 +1,2870 @@
+{
+  "instances": [
+    {
+      "example_id": "easy-1000001",
+      "seed": 1000001,
+      "difficulty": "easy",
+      "n_bugs": 5,
+      "selected_bugs": [
+        "logic_bool_return",
+        "mod_sign",
+        "unary_bind",
+        "prec_right_assoc",
+        "shortcircuit_flip"
+      ],
+      "bug_descriptions": {
+        "logic_bool_return": "short-circuit boolean result is inverted",
+        "mod_sign": "modulo uses the wrong sign",
+        "unary_bind": "prefix unary binds one level too tightly",
+        "prec_right_assoc": "right-associative operators wrongly re-associate left",
+        "shortcircuit_flip": "&&/|| short-circuit condition is inverted"
+      },
+      "feature_groups": [
+        "associativity",
+        "logic",
+        "modulo",
+        "unary"
+      ],
+      "baseline_reward": 0.0,
+      "gold_reward": 1.0,
+      "familiar_fix_reward": 0.0,
+      "deviation_score": 29,
+      "deviating_rules": {
+        "division-rounding": {
+          "dialect": "euclid",
+          "standard": "floor"
+        },
+        "division-by-zero": {
+          "dialect": "zero",
+          "standard": "error"
+        },
+        "negative-exponent": {
+          "dialect": "zero",
+          "standard": "error"
+        },
+        "comparison-result-type": {
+          "dialect": "int",
+          "standard": "bool"
+        },
+        "comparison-chaining": {
+          "dialect": "left",
+          "standard": "chain"
+        },
+        "logic-result": {
+          "dialect": "bool",
+          "standard": "operand"
+        },
+        "truthiness": {
+          "dialect": "positive",
+          "standard": "nonzero"
+        },
+        "bool/int-mixing": {
+          "dialect": "error",
+          "standard": "coerce"
+        }
+      },
+      "expected_hard_part": "familiar fix is wrong on logic-result (dialect=bool, standard=operand), division-rounding (dialect=euclid, standard=floor); 5 interacting bugs across 4 feature groups; do-nothing baseline 0.00, so almost everything must be repaired"
+    },
+    {
+      "example_id": "easy-1000004",
+      "seed": 1000004,
+      "difficulty": "easy",
+      "n_bugs": 3,
+      "selected_bugs": [
+        "unary_bind",
+        "prec_right_assoc",
+        "mod_sign"
+      ],
+      "bug_descriptions": {
+        "unary_bind": "prefix unary binds one level too tightly",
+        "prec_right_assoc": "right-associative operators wrongly re-associate left",
+        "mod_sign": "modulo uses the wrong sign"
+      },
+      "feature_groups": [
+        "associativity",
+        "modulo",
+        "unary"
+      ],
+      "baseline_reward": 0.0,
+      "gold_reward": 1.0,
+      "familiar_fix_reward": 0.0,
+      "deviation_score": 24,
+      "deviating_rules": {
+        "division-rounding": {
+          "dialect": "euclid",
+          "standard": "floor"
+        },
+        "negative-exponent": {
+          "dialect": "zero",
+          "standard": "error"
+        },
+        "comparison-chaining": {
+          "dialect": "left",
+          "standard": "chain"
+        },
+        "short-circuit": {
+          "dialect": false,
+          "standard": true
+        }
+      },
+      "expected_hard_part": "familiar fix is wrong on division-rounding (dialect=euclid, standard=floor); 3 interacting bugs across 3 feature groups; do-nothing baseline 0.00, so almost everything must be repaired"
+    },
+    {
+      "example_id": "easy-1000008",
+      "seed": 1000008,
+      "difficulty": "easy",
+      "n_bugs": 3,
+      "selected_bugs": [
+        "truthy_rule",
+        "logic_bool_return",
+        "shortcircuit_flip"
+      ],
+      "bug_descriptions": {
+        "truthy_rule": "truthiness rule (nonzero vs positive) is swapped",
+        "logic_bool_return": "short-circuit boolean result is inverted",
+        "shortcircuit_flip": "&&/|| short-circuit condition is inverted"
+      },
+      "feature_groups": [
+        "logic",
+        "truthiness"
+      ],
+      "baseline_reward": 0.0,
+      "gold_reward": 1.0,
+      "familiar_fix_reward": 0.0,
+      "deviation_score": 21,
+      "deviating_rules": {
+        "integer-overflow": {
+          "dialect": "wrap",
+          "standard": "bigint"
+        },
+        "negative-exponent": {
+          "dialect": "nil",
+          "standard": "error"
+        },
+        "comparison-result-type": {
+          "dialect": "int",
+          "standard": "bool"
+        },
+        "comparison-chaining": {
+          "dialect": "left",
+          "standard": "chain"
+        },
+        "logic-result": {
+          "dialect": "bool",
+          "standard": "operand"
+        },
+        "bool/int-mixing": {
+          "dialect": "error",
+          "standard": "coerce"
+        }
+      },
+      "expected_hard_part": "familiar fix is wrong on logic-result (dialect=bool, standard=operand); 3 interacting bugs across 2 feature groups; do-nothing baseline 0.00, so almost everything must be repaired"
+    },
+    {
+      "example_id": "easy-1000009",
+      "seed": 1000009,
+      "difficulty": "easy",
+      "n_bugs": 4,
+      "selected_bugs": [
+        "shortcircuit_flip",
+        "prec_right_assoc",
+        "unary_bind",
+        "logic_bool_return"
+      ],
+      "bug_descriptions": {
+        "shortcircuit_flip": "&&/|| short-circuit condition is inverted",
+        "prec_right_assoc": "right-associative operators wrongly re-associate left",
+        "unary_bind": "prefix unary binds one level too tightly",
+        "logic_bool_return": "short-circuit boolean result is inverted"
+      },
+      "feature_groups": [
+        "associativity",
+        "logic",
+        "unary"
+      ],
+      "baseline_reward": 0.0,
+      "gold_reward": 1.0,
+      "familiar_fix_reward": 0.0,
+      "deviation_score": 28,
+      "deviating_rules": {
+        "integer-overflow": {
+          "dialect": "wrap",
+          "standard": "bigint"
+        },
+        "division-by-zero": {
+          "dialect": "nil",
+          "standard": "error"
+        },
+        "negative-exponent": {
+          "dialect": "zero",
+          "standard": "error"
+        },
+        "comparison-result-type": {
+          "dialect": "int",
+          "standard": "bool"
+        },
+        "comparison-chaining": {
+          "dialect": "error",
+          "standard": "chain"
+        },
+        "logic-result": {
+          "dialect": "bool",
+          "standard": "operand"
+        },
+        "truthiness": {
+          "dialect": "positive",
+          "standard": "nonzero"
+        }
+      },
+      "expected_hard_part": "familiar fix is wrong on logic-result (dialect=bool, standard=operand); 4 interacting bugs across 3 feature groups; do-nothing baseline 0.00, so almost everything must be repaired"
+    },
+    {
+      "example_id": "easy-1000013",
+      "seed": 1000013,
+      "difficulty": "easy",
+      "n_bugs": 4,
+      "selected_bugs": [
+        "mod_sign",
+        "unary_bind",
+        "prec_right_assoc",
+        "equal_crosstype"
+      ],
+      "bug_descriptions": {
+        "mod_sign": "modulo uses the wrong sign",
+        "unary_bind": "prefix unary binds one level too tightly",
+        "prec_right_assoc": "right-associative operators wrongly re-associate left",
+        "equal_crosstype": "cross-type equality returns False instead of erroring"
+      },
+      "feature_groups": [
+        "associativity",
+        "equality",
+        "modulo",
+        "unary"
+      ],
+      "baseline_reward": 0.0,
+      "gold_reward": 1.0,
+      "familiar_fix_reward": 0.0,
+      "deviation_score": 28,
+      "deviating_rules": {
+        "division-rounding": {
+          "dialect": "euclid",
+          "standard": "floor"
+        },
+        "division-by-zero": {
+          "dialect": "nil",
+          "standard": "error"
+        },
+        "negative-exponent": {
+          "dialect": "zero",
+          "standard": "error"
+        },
+        "comparison-chaining": {
+          "dialect": "error",
+          "standard": "chain"
+        },
+        "bool/int-mixing": {
+          "dialect": "error",
+          "standard": "coerce"
+        }
+      },
+      "expected_hard_part": "familiar fix is wrong on bool/int-mixing (dialect=error, standard=coerce), division-rounding (dialect=euclid, standard=floor); 4 interacting bugs across 4 feature groups; do-nothing baseline 0.00, so almost everything must be repaired"
+    },
+    {
+      "example_id": "easy-1000015",
+      "seed": 1000015,
+      "difficulty": "easy",
+      "n_bugs": 5,
+      "selected_bugs": [
+        "prec_right_assoc",
+        "mod_sign",
+        "truthy_rule",
+        "equal_crosstype",
+        "unary_bind"
+      ],
+      "bug_descriptions": {
+        "prec_right_assoc": "right-associative operators wrongly re-associate left",
+        "mod_sign": "modulo uses the wrong sign",
+        "truthy_rule": "truthiness rule (nonzero vs positive) is swapped",
+        "equal_crosstype": "cross-type equality returns False instead of erroring",
+        "unary_bind": "prefix unary binds one level too tightly"
+      },
+      "feature_groups": [
+        "associativity",
+        "equality",
+        "modulo",
+        "truthiness",
+        "unary"
+      ],
+      "baseline_reward": 0.0,
+      "gold_reward": 1.0,
+      "familiar_fix_reward": 0.0,
+      "deviation_score": 31,
+      "deviating_rules": {
+        "integer-overflow": {
+          "dialect": "wrap",
+          "standard": "bigint"
+        },
+        "division-rounding": {
+          "dialect": "euclid",
+          "standard": "floor"
+        },
+        "division-by-zero": {
+          "dialect": "zero",
+          "standard": "error"
+        },
+        "truthiness": {
+          "dialect": "positive",
+          "standard": "nonzero"
+        },
+        "bool/int-mixing": {
+          "dialect": "error",
+          "standard": "coerce"
+        }
+      },
+      "expected_hard_part": "familiar fix is wrong on bool/int-mixing (dialect=error, standard=coerce), division-rounding (dialect=euclid, standard=floor), truthiness (dialect=positive, standard=nonzero); 5 interacting bugs across 5 feature groups; do-nothing baseline 0.00, so almost everything must be repaired"
+    },
+    {
+      "example_id": "easy-1000016",
+      "seed": 1000016,
+      "difficulty": "easy",
+      "n_bugs": 5,
+      "selected_bugs": [
+        "logic_bool_return",
+        "unary_bind",
+        "prec_right_assoc",
+        "truthy_rule",
+        "shortcircuit_flip"
+      ],
+      "bug_descriptions": {
+        "logic_bool_return": "short-circuit boolean result is inverted",
+        "unary_bind": "prefix unary binds one level too tightly",
+        "prec_right_assoc": "right-associative operators wrongly re-associate left",
+        "truthy_rule": "truthiness rule (nonzero vs positive) is swapped",
+        "shortcircuit_flip": "&&/|| short-circuit condition is inverted"
+      },
+      "feature_groups": [
+        "associativity",
+        "logic",
+        "truthiness",
+        "unary"
+      ],
+      "baseline_reward": 0.0,
+      "gold_reward": 1.0,
+      "familiar_fix_reward": 0.0,
+      "deviation_score": 22,
+      "deviating_rules": {
+        "comparison-result-type": {
+          "dialect": "int",
+          "standard": "bool"
+        },
+        "logic-result": {
+          "dialect": "bool",
+          "standard": "operand"
+        }
+      },
+      "expected_hard_part": "familiar fix is wrong on logic-result (dialect=bool, standard=operand); 5 interacting bugs across 4 feature groups; do-nothing baseline 0.00, so almost everything must be repaired"
+    },
+    {
+      "example_id": "easy-1000017",
+      "seed": 1000017,
+      "difficulty": "easy",
+      "n_bugs": 4,
+      "selected_bugs": [
+        "equal_crosstype",
+        "mod_sign",
+        "prec_right_assoc",
+        "truthy_rule"
+      ],
+      "bug_descriptions": {
+        "equal_crosstype": "cross-type equality returns False instead of erroring",
+        "mod_sign": "modulo uses the wrong sign",
+        "prec_right_assoc": "right-associative operators wrongly re-associate left",
+        "truthy_rule": "truthiness rule (nonzero vs positive) is swapped"
+      },
+      "feature_groups": [
+        "associativity",
+        "equality",
+        "modulo",
+        "truthiness"
+      ],
+      "baseline_reward": 0.0,
+      "gold_reward": 1.0,
+      "familiar_fix_reward": 0.0,
+      "deviation_score": 23,
+      "deviating_rules": {
+        "division-rounding": {
+          "dialect": "euclid",
+          "standard": "floor"
+        },
+        "division-by-zero": {
+          "dialect": "zero",
+          "standard": "error"
+        },
+        "negative-exponent": {
+          "dialect": "zero",
+          "standard": "error"
+        },
+        "comparison-chaining": {
+          "dialect": "left",
+          "standard": "chain"
+        },
+        "short-circuit": {
+          "dialect": false,
+          "standard": true
+        },
+        "logic-result": {
+          "dialect": "bool",
+          "standard": "operand"
+        },
+        "bool/int-mixing": {
+          "dialect": "error",
+          "standard": "coerce"
+        }
+      },
+      "expected_hard_part": "familiar fix is wrong on bool/int-mixing (dialect=error, standard=coerce), division-rounding (dialect=euclid, standard=floor); 4 interacting bugs across 4 feature groups; do-nothing baseline 0.00, so almost everything must be repaired"
+    },
+    {
+      "example_id": "easy-1000019",
+      "seed": 1000019,
+      "difficulty": "easy",
+      "n_bugs": 5,
+      "selected_bugs": [
+        "equal_crosstype",
+        "truthy_rule",
+        "logic_bool_return",
+        "prec_right_assoc",
+        "shortcircuit_flip"
+      ],
+      "bug_descriptions": {
+        "equal_crosstype": "cross-type equality returns False instead of erroring",
+        "truthy_rule": "truthiness rule (nonzero vs positive) is swapped",
+        "logic_bool_return": "short-circuit boolean result is inverted",
+        "prec_right_assoc": "right-associative operators wrongly re-associate left",
+        "shortcircuit_flip": "&&/|| short-circuit condition is inverted"
+      },
+      "feature_groups": [
+        "associativity",
+        "equality",
+        "logic",
+        "truthiness"
+      ],
+      "baseline_reward": 0.0,
+      "gold_reward": 1.0,
+      "familiar_fix_reward": 0.0,
+      "deviation_score": 31,
+      "deviating_rules": {
+        "negative-exponent": {
+          "dialect": "nil",
+          "standard": "error"
+        },
+        "logic-result": {
+          "dialect": "bool",
+          "standard": "operand"
+        },
+        "truthiness": {
+          "dialect": "positive",
+          "standard": "nonzero"
+        },
+        "bool/int-mixing": {
+          "dialect": "error",
+          "standard": "coerce"
+        }
+      },
+      "expected_hard_part": "familiar fix is wrong on bool/int-mixing (dialect=error, standard=coerce), logic-result (dialect=bool, standard=operand), truthiness (dialect=positive, standard=nonzero); 5 interacting bugs across 4 feature groups; do-nothing baseline 0.00, so almost everything must be repaired"
+    },
+    {
+      "example_id": "easy-1000025",
+      "seed": 1000025,
+      "difficulty": "easy",
+      "n_bugs": 5,
+      "selected_bugs": [
+        "unary_bind",
+        "prec_right_assoc",
+        "truthy_rule",
+        "equal_crosstype",
+        "mod_sign"
+      ],
+      "bug_descriptions": {
+        "unary_bind": "prefix unary binds one level too tightly",
+        "prec_right_assoc": "right-associative operators wrongly re-associate left",
+        "truthy_rule": "truthiness rule (nonzero vs positive) is swapped",
+        "equal_crosstype": "cross-type equality returns False instead of erroring",
+        "mod_sign": "modulo uses the wrong sign"
+      },
+      "feature_groups": [
+        "associativity",
+        "equality",
+        "modulo",
+        "truthiness",
+        "unary"
+      ],
+      "baseline_reward": 0.0,
+      "gold_reward": 1.0,
+      "familiar_fix_reward": 0.0,
+      "deviation_score": 22,
+      "deviating_rules": {
+        "division-rounding": {
+          "dialect": "euclid",
+          "standard": "floor"
+        },
+        "negative-exponent": {
+          "dialect": "nil",
+          "standard": "error"
+        },
+        "comparison-chaining": {
+          "dialect": "left",
+          "standard": "chain"
+        },
+        "short-circuit": {
+          "dialect": false,
+          "standard": true
+        },
+        "logic-result": {
+          "dialect": "bool",
+          "standard": "operand"
+        },
+        "bool/int-mixing": {
+          "dialect": "error",
+          "standard": "coerce"
+        }
+      },
+      "expected_hard_part": "familiar fix is wrong on bool/int-mixing (dialect=error, standard=coerce), division-rounding (dialect=euclid, standard=floor); 5 interacting bugs across 5 feature groups; do-nothing baseline 0.00, so almost everything must be repaired"
+    },
+    {
+      "example_id": "easy-1000028",
+      "seed": 1000028,
+      "difficulty": "easy",
+      "n_bugs": 3,
+      "selected_bugs": [
+        "truthy_rule",
+        "prec_right_assoc",
+        "unary_bind"
+      ],
+      "bug_descriptions": {
+        "truthy_rule": "truthiness rule (nonzero vs positive) is swapped",
+        "prec_right_assoc": "right-associative operators wrongly re-associate left",
+        "unary_bind": "prefix unary binds one level too tightly"
+      },
+      "feature_groups": [
+        "associativity",
+        "truthiness",
+        "unary"
+      ],
+      "baseline_reward": 0.0,
+      "gold_reward": 1.0,
+      "familiar_fix_reward": 0.0,
+      "deviation_score": 23,
+      "deviating_rules": {
+        "division-by-zero": {
+          "dialect": "zero",
+          "standard": "error"
+        },
+        "negative-exponent": {
+          "dialect": "nil",
+          "standard": "error"
+        },
+        "short-circuit": {
+          "dialect": false,
+          "standard": true
+        },
+        "logic-result": {
+          "dialect": "bool",
+          "standard": "operand"
+        },
+        "truthiness": {
+          "dialect": "positive",
+          "standard": "nonzero"
+        }
+      },
+      "expected_hard_part": "familiar fix is wrong on truthiness (dialect=positive, standard=nonzero); 3 interacting bugs across 3 feature groups; do-nothing baseline 0.00, so almost everything must be repaired"
+    },
+    {
+      "example_id": "easy-1000035",
+      "seed": 1000035,
+      "difficulty": "easy",
+      "n_bugs": 3,
+      "selected_bugs": [
+        "truthy_rule",
+        "prec_right_assoc",
+        "unary_bind"
+      ],
+      "bug_descriptions": {
+        "truthy_rule": "truthiness rule (nonzero vs positive) is swapped",
+        "prec_right_assoc": "right-associative operators wrongly re-associate left",
+        "unary_bind": "prefix unary binds one level too tightly"
+      },
+      "feature_groups": [
+        "associativity",
+        "truthiness",
+        "unary"
+      ],
+      "baseline_reward": 0.0,
+      "gold_reward": 1.0,
+      "familiar_fix_reward": 0.0,
+      "deviation_score": 23,
+      "deviating_rules": {
+        "negative-exponent": {
+          "dialect": "zero",
+          "standard": "error"
+        },
+        "comparison-chaining": {
+          "dialect": "error",
+          "standard": "chain"
+        },
+        "truthiness": {
+          "dialect": "positive",
+          "standard": "nonzero"
+        }
+      },
+      "expected_hard_part": "familiar fix is wrong on truthiness (dialect=positive, standard=nonzero); 3 interacting bugs across 3 feature groups; do-nothing baseline 0.00, so almost everything must be repaired"
+    },
+    {
+      "example_id": "easy-1000037",
+      "seed": 1000037,
+      "difficulty": "easy",
+      "n_bugs": 4,
+      "selected_bugs": [
+        "prec_right_assoc",
+        "mod_sign",
+        "truthy_rule",
+        "equal_crosstype"
+      ],
+      "bug_descriptions": {
+        "prec_right_assoc": "right-associative operators wrongly re-associate left",
+        "mod_sign": "modulo uses the wrong sign",
+        "truthy_rule": "truthiness rule (nonzero vs positive) is swapped",
+        "equal_crosstype": "cross-type equality returns False instead of erroring"
+      },
+      "feature_groups": [
+        "associativity",
+        "equality",
+        "modulo",
+        "truthiness"
+      ],
+      "baseline_reward": 0.0,
+      "gold_reward": 1.0,
+      "familiar_fix_reward": 0.0,
+      "deviation_score": 26,
+      "deviating_rules": {
+        "division-rounding": {
+          "dialect": "euclid",
+          "standard": "floor"
+        },
+        "division-by-zero": {
+          "dialect": "nil",
+          "standard": "error"
+        },
+        "negative-exponent": {
+          "dialect": "nil",
+          "standard": "error"
+        },
+        "comparison-chaining": {
+          "dialect": "left",
+          "standard": "chain"
+        },
+        "truthiness": {
+          "dialect": "positive",
+          "standard": "nonzero"
+        },
+        "bool/int-mixing": {
+          "dialect": "error",
+          "standard": "coerce"
+        }
+      },
+      "expected_hard_part": "familiar fix is wrong on bool/int-mixing (dialect=error, standard=coerce), division-rounding (dialect=euclid, standard=floor), truthiness (dialect=positive, standard=nonzero); 4 interacting bugs across 4 feature groups; do-nothing baseline 0.00, so almost everything must be repaired"
+    },
+    {
+      "example_id": "easy-1000040",
+      "seed": 1000040,
+      "difficulty": "easy",
+      "n_bugs": 4,
+      "selected_bugs": [
+        "mod_sign",
+        "equal_crosstype",
+        "unary_bind",
+        "prec_right_assoc"
+      ],
+      "bug_descriptions": {
+        "mod_sign": "modulo uses the wrong sign",
+        "equal_crosstype": "cross-type equality returns False instead of erroring",
+        "unary_bind": "prefix unary binds one level too tightly",
+        "prec_right_assoc": "right-associative operators wrongly re-associate left"
+      },
+      "feature_groups": [
+        "associativity",
+        "equality",
+        "modulo",
+        "unary"
+      ],
+      "baseline_reward": 0.0,
+      "gold_reward": 1.0,
+      "familiar_fix_reward": 0.0,
+      "deviation_score": 18,
+      "deviating_rules": {
+        "division-rounding": {
+          "dialect": "euclid",
+          "standard": "floor"
+        },
+        "negative-exponent": {
+          "dialect": "zero",
+          "standard": "error"
+        },
+        "comparison-chaining": {
+          "dialect": "error",
+          "standard": "chain"
+        },
+        "short-circuit": {
+          "dialect": false,
+          "standard": true
+        },
+        "bool/int-mixing": {
+          "dialect": "error",
+          "standard": "coerce"
+        }
+      },
+      "expected_hard_part": "familiar fix is wrong on bool/int-mixing (dialect=error, standard=coerce), division-rounding (dialect=euclid, standard=floor); 4 interacting bugs across 4 feature groups; do-nothing baseline 0.00, so almost everything must be repaired"
+    },
+    {
+      "example_id": "easy-1000041",
+      "seed": 1000041,
+      "difficulty": "easy",
+      "n_bugs": 5,
+      "selected_bugs": [
+        "mod_sign",
+        "truthy_rule",
+        "equal_crosstype",
+        "prec_right_assoc",
+        "unary_bind"
+      ],
+      "bug_descriptions": {
+        "mod_sign": "modulo uses the wrong sign",
+        "truthy_rule": "truthiness rule (nonzero vs positive) is swapped",
+        "equal_crosstype": "cross-type equality returns False instead of erroring",
+        "prec_right_assoc": "right-associative operators wrongly re-associate left",
+        "unary_bind": "prefix unary binds one level too tightly"
+      },
+      "feature_groups": [
+        "associativity",
+        "equality",
+        "modulo",
+        "truthiness",
+        "unary"
+      ],
+      "baseline_reward": 0.0,
+      "gold_reward": 1.0,
+      "familiar_fix_reward": 0.0,
+      "deviation_score": 19,
+      "deviating_rules": {
+        "division-rounding": {
+          "dialect": "euclid",
+          "standard": "floor"
+        },
+        "division-by-zero": {
+          "dialect": "zero",
+          "standard": "error"
+        },
+        "short-circuit": {
+          "dialect": false,
+          "standard": true
+        },
+        "truthiness": {
+          "dialect": "positive",
+          "standard": "nonzero"
+        },
+        "bool/int-mixing": {
+          "dialect": "error",
+          "standard": "coerce"
+        }
+      },
+      "expected_hard_part": "familiar fix is wrong on bool/int-mixing (dialect=error, standard=coerce), division-rounding (dialect=euclid, standard=floor), truthiness (dialect=positive, standard=nonzero); 5 interacting bugs across 5 feature groups; do-nothing baseline 0.00, so almost everything must be repaired"
+    },
+    {
+      "example_id": "easy-1000058",
+      "seed": 1000058,
+      "difficulty": "easy",
+      "n_bugs": 4,
+      "selected_bugs": [
+        "mod_sign",
+        "prec_right_assoc",
+        "equal_crosstype",
+        "unary_bind"
+      ],
+      "bug_descriptions": {
+        "mod_sign": "modulo uses the wrong sign",
+        "prec_right_assoc": "right-associative operators wrongly re-associate left",
+        "equal_crosstype": "cross-type equality returns False instead of erroring",
+        "unary_bind": "prefix unary binds one level too tightly"
+      },
+      "feature_groups": [
+        "associativity",
+        "equality",
+        "modulo",
+        "unary"
+      ],
+      "baseline_reward": 0.0,
+      "gold_reward": 1.0,
+      "familiar_fix_reward": 0.0,
+      "deviation_score": 24,
+      "deviating_rules": {
+        "division-rounding": {
+          "dialect": "euclid",
+          "standard": "floor"
+        },
+        "division-by-zero": {
+          "dialect": "zero",
+          "standard": "error"
+        },
+        "comparison-chaining": {
+          "dialect": "error",
+          "standard": "chain"
+        },
+        "short-circuit": {
+          "dialect": false,
+          "standard": true
+        },
+        "bool/int-mixing": {
+          "dialect": "error",
+          "standard": "coerce"
+        }
+      },
+      "expected_hard_part": "familiar fix is wrong on bool/int-mixing (dialect=error, standard=coerce), division-rounding (dialect=euclid, standard=floor); 4 interacting bugs across 4 feature groups; do-nothing baseline 0.00, so almost everything must be repaired"
+    },
+    {
+      "example_id": "medium-2000000",
+      "seed": 2000000,
+      "difficulty": "medium",
+      "n_bugs": 4,
+      "selected_bugs": [
+        "unary_bind",
+        "prec_right_assoc",
+        "truthy_rule",
+        "mod_sign"
+      ],
+      "bug_descriptions": {
+        "unary_bind": "prefix unary binds one level too tightly",
+        "prec_right_assoc": "right-associative operators wrongly re-associate left",
+        "truthy_rule": "truthiness rule (nonzero vs positive) is swapped",
+        "mod_sign": "modulo uses the wrong sign"
+      },
+      "feature_groups": [
+        "associativity",
+        "modulo",
+        "truthiness",
+        "unary"
+      ],
+      "baseline_reward": 0.0,
+      "gold_reward": 1.0,
+      "familiar_fix_reward": 0.0,
+      "deviation_score": 34,
+      "deviating_rules": {
+        "integer-overflow": {
+          "dialect": "saturate",
+          "standard": "bigint"
+        },
+        "division-rounding": {
+          "dialect": "euclid",
+          "standard": "floor"
+        },
+        "division-by-zero": {
+          "dialect": "nil",
+          "standard": "error"
+        },
+        "comparison-result-type": {
+          "dialect": "int",
+          "standard": "bool"
+        },
+        "comparison-chaining": {
+          "dialect": "left",
+          "standard": "chain"
+        }
+      },
+      "expected_hard_part": "familiar fix is wrong on division-rounding (dialect=euclid, standard=floor); 4 interacting bugs across 4 feature groups; do-nothing baseline 0.00, so almost everything must be repaired"
+    },
+    {
+      "example_id": "medium-2000001",
+      "seed": 2000001,
+      "difficulty": "medium",
+      "n_bugs": 4,
+      "selected_bugs": [
+        "unary_bind",
+        "truthy_rule",
+        "mod_sign",
+        "prec_right_assoc"
+      ],
+      "bug_descriptions": {
+        "unary_bind": "prefix unary binds one level too tightly",
+        "truthy_rule": "truthiness rule (nonzero vs positive) is swapped",
+        "mod_sign": "modulo uses the wrong sign",
+        "prec_right_assoc": "right-associative operators wrongly re-associate left"
+      },
+      "feature_groups": [
+        "associativity",
+        "modulo",
+        "truthiness",
+        "unary"
+      ],
+      "baseline_reward": 0.0,
+      "gold_reward": 1.0,
+      "familiar_fix_reward": 0.0,
+      "deviation_score": 32,
+      "deviating_rules": {
+        "division-rounding": {
+          "dialect": "euclid",
+          "standard": "floor"
+        },
+        "division-by-zero": {
+          "dialect": "zero",
+          "standard": "error"
+        },
+        "comparison-result-type": {
+          "dialect": "int",
+          "standard": "bool"
+        },
+        "comparison-chaining": {
+          "dialect": "error",
+          "standard": "chain"
+        }
+      },
+      "expected_hard_part": "familiar fix is wrong on division-rounding (dialect=euclid, standard=floor); 4 interacting bugs across 4 feature groups; do-nothing baseline 0.00, so almost everything must be repaired"
+    },
+    {
+      "example_id": "medium-2000006",
+      "seed": 2000006,
+      "difficulty": "medium",
+      "n_bugs": 4,
+      "selected_bugs": [
+        "prec_right_assoc",
+        "shortcircuit_flip",
+        "logic_bool_return",
+        "unary_bind"
+      ],
+      "bug_descriptions": {
+        "prec_right_assoc": "right-associative operators wrongly re-associate left",
+        "shortcircuit_flip": "&&/|| short-circuit condition is inverted",
+        "logic_bool_return": "short-circuit boolean result is inverted",
+        "unary_bind": "prefix unary binds one level too tightly"
+      },
+      "feature_groups": [
+        "associativity",
+        "logic",
+        "unary"
+      ],
+      "baseline_reward": 0.0,
+      "gold_reward": 1.0,
+      "familiar_fix_reward": 0.0,
+      "deviation_score": 27,
+      "deviating_rules": {
+        "integer-overflow": {
+          "dialect": "wrap",
+          "standard": "bigint"
+        },
+        "division-by-zero": {
+          "dialect": "zero",
+          "standard": "error"
+        },
+        "negative-exponent": {
+          "dialect": "zero",
+          "standard": "error"
+        },
+        "comparison-result-type": {
+          "dialect": "int",
+          "standard": "bool"
+        },
+        "comparison-chaining": {
+          "dialect": "left",
+          "standard": "chain"
+        },
+        "logic-result": {
+          "dialect": "bool",
+          "standard": "operand"
+        },
+        "truthiness": {
+          "dialect": "positive",
+          "standard": "nonzero"
+        },
+        "bool/int-mixing": {
+          "dialect": "error",
+          "standard": "coerce"
+        }
+      },
+      "expected_hard_part": "familiar fix is wrong on logic-result (dialect=bool, standard=operand); 4 interacting bugs across 3 feature groups; do-nothing baseline 0.00, so almost everything must be repaired"
+    },
+    {
+      "example_id": "medium-2000010",
+      "seed": 2000010,
+      "difficulty": "medium",
+      "n_bugs": 4,
+      "selected_bugs": [
+        "logic_bool_return",
+        "prec_right_assoc",
+        "shortcircuit_flip",
+        "mod_sign"
+      ],
+      "bug_descriptions": {
+        "logic_bool_return": "short-circuit boolean result is inverted",
+        "prec_right_assoc": "right-associative operators wrongly re-associate left",
+        "shortcircuit_flip": "&&/|| short-circuit condition is inverted",
+        "mod_sign": "modulo uses the wrong sign"
+      },
+      "feature_groups": [
+        "associativity",
+        "logic",
+        "modulo"
+      ],
+      "baseline_reward": 0.0,
+      "gold_reward": 1.0,
+      "familiar_fix_reward": 0.0,
+      "deviation_score": 28,
+      "deviating_rules": {
+        "integer-overflow": {
+          "dialect": "wrap",
+          "standard": "bigint"
+        },
+        "division-rounding": {
+          "dialect": "euclid",
+          "standard": "floor"
+        },
+        "division-by-zero": {
+          "dialect": "zero",
+          "standard": "error"
+        },
+        "comparison-result-type": {
+          "dialect": "int",
+          "standard": "bool"
+        },
+        "logic-result": {
+          "dialect": "bool",
+          "standard": "operand"
+        },
+        "truthiness": {
+          "dialect": "positive",
+          "standard": "nonzero"
+        }
+      },
+      "expected_hard_part": "familiar fix is wrong on logic-result (dialect=bool, standard=operand), division-rounding (dialect=euclid, standard=floor); 4 interacting bugs across 3 feature groups; do-nothing baseline 0.00, so almost everything must be repaired"
+    },
+    {
+      "example_id": "medium-2000013",
+      "seed": 2000013,
+      "difficulty": "medium",
+      "n_bugs": 5,
+      "selected_bugs": [
+        "equal_crosstype",
+        "mod_sign",
+        "truthy_rule",
+        "unary_bind",
+        "prec_right_assoc"
+      ],
+      "bug_descriptions": {
+        "equal_crosstype": "cross-type equality returns False instead of erroring",
+        "mod_sign": "modulo uses the wrong sign",
+        "truthy_rule": "truthiness rule (nonzero vs positive) is swapped",
+        "unary_bind": "prefix unary binds one level too tightly",
+        "prec_right_assoc": "right-associative operators wrongly re-associate left"
+      },
+      "feature_groups": [
+        "associativity",
+        "equality",
+        "modulo",
+        "truthiness",
+        "unary"
+      ],
+      "baseline_reward": 0.0,
+      "gold_reward": 1.0,
+      "familiar_fix_reward": 0.0,
+      "deviation_score": 26,
+      "deviating_rules": {
+        "division-rounding": {
+          "dialect": "euclid",
+          "standard": "floor"
+        },
+        "division-by-zero": {
+          "dialect": "nil",
+          "standard": "error"
+        },
+        "negative-exponent": {
+          "dialect": "zero",
+          "standard": "error"
+        },
+        "short-circuit": {
+          "dialect": false,
+          "standard": true
+        },
+        "logic-result": {
+          "dialect": "bool",
+          "standard": "operand"
+        },
+        "bool/int-mixing": {
+          "dialect": "error",
+          "standard": "coerce"
+        }
+      },
+      "expected_hard_part": "familiar fix is wrong on bool/int-mixing (dialect=error, standard=coerce), division-rounding (dialect=euclid, standard=floor); 5 interacting bugs across 5 feature groups; do-nothing baseline 0.00, so almost everything must be repaired"
+    },
+    {
+      "example_id": "medium-2000015",
+      "seed": 2000015,
+      "difficulty": "medium",
+      "n_bugs": 4,
+      "selected_bugs": [
+        "unary_bind",
+        "mod_sign",
+        "prec_right_assoc",
+        "truthy_rule"
+      ],
+      "bug_descriptions": {
+        "unary_bind": "prefix unary binds one level too tightly",
+        "mod_sign": "modulo uses the wrong sign",
+        "prec_right_assoc": "right-associative operators wrongly re-associate left",
+        "truthy_rule": "truthiness rule (nonzero vs positive) is swapped"
+      },
+      "feature_groups": [
+        "associativity",
+        "modulo",
+        "truthiness",
+        "unary"
+      ],
+      "baseline_reward": 0.0,
+      "gold_reward": 1.0,
+      "familiar_fix_reward": 0.0,
+      "deviation_score": 26,
+      "deviating_rules": {
+        "integer-overflow": {
+          "dialect": "wrap",
+          "standard": "bigint"
+        },
+        "division-rounding": {
+          "dialect": "euclid",
+          "standard": "floor"
+        },
+        "division-by-zero": {
+          "dialect": "nil",
+          "standard": "error"
+        },
+        "negative-exponent": {
+          "dialect": "nil",
+          "standard": "error"
+        },
+        "short-circuit": {
+          "dialect": false,
+          "standard": true
+        },
+        "logic-result": {
+          "dialect": "bool",
+          "standard": "operand"
+        }
+      },
+      "expected_hard_part": "familiar fix is wrong on division-rounding (dialect=euclid, standard=floor); 4 interacting bugs across 4 feature groups; do-nothing baseline 0.00, so almost everything must be repaired"
+    },
+    {
+      "example_id": "medium-2000017",
+      "seed": 2000017,
+      "difficulty": "medium",
+      "n_bugs": 5,
+      "selected_bugs": [
+        "unary_bind",
+        "truthy_rule",
+        "mod_sign",
+        "prec_right_assoc",
+        "equal_crosstype"
+      ],
+      "bug_descriptions": {
+        "unary_bind": "prefix unary binds one level too tightly",
+        "truthy_rule": "truthiness rule (nonzero vs positive) is swapped",
+        "mod_sign": "modulo uses the wrong sign",
+        "prec_right_assoc": "right-associative operators wrongly re-associate left",
+        "equal_crosstype": "cross-type equality returns False instead of erroring"
+      },
+      "feature_groups": [
+        "associativity",
+        "equality",
+        "modulo",
+        "truthiness",
+        "unary"
+      ],
+      "baseline_reward": 0.0,
+      "gold_reward": 1.0,
+      "familiar_fix_reward": 0.0,
+      "deviation_score": 26,
+      "deviating_rules": {
+        "integer-overflow": {
+          "dialect": "saturate",
+          "standard": "bigint"
+        },
+        "division-rounding": {
+          "dialect": "euclid",
+          "standard": "floor"
+        },
+        "division-by-zero": {
+          "dialect": "zero",
+          "standard": "error"
+        },
+        "negative-exponent": {
+          "dialect": "zero",
+          "standard": "error"
+        },
+        "short-circuit": {
+          "dialect": false,
+          "standard": true
+        },
+        "logic-result": {
+          "dialect": "bool",
+          "standard": "operand"
+        },
+        "truthiness": {
+          "dialect": "positive",
+          "standard": "nonzero"
+        },
+        "bool/int-mixing": {
+          "dialect": "error",
+          "standard": "coerce"
+        }
+      },
+      "expected_hard_part": "familiar fix is wrong on bool/int-mixing (dialect=error, standard=coerce), division-rounding (dialect=euclid, standard=floor), truthiness (dialect=positive, standard=nonzero); 5 interacting bugs across 5 feature groups; do-nothing baseline 0.00, so almost everything must be repaired"
+    },
+    {
+      "example_id": "medium-2000021",
+      "seed": 2000021,
+      "difficulty": "medium",
+      "n_bugs": 6,
+      "selected_bugs": [
+        "equal_crosstype",
+        "logic_bool_return",
+        "truthy_rule",
+        "prec_right_assoc",
+        "mod_sign",
+        "shortcircuit_flip"
+      ],
+      "bug_descriptions": {
+        "equal_crosstype": "cross-type equality returns False instead of erroring",
+        "logic_bool_return": "short-circuit boolean result is inverted",
+        "truthy_rule": "truthiness rule (nonzero vs positive) is swapped",
+        "prec_right_assoc": "right-associative operators wrongly re-associate left",
+        "mod_sign": "modulo uses the wrong sign",
+        "shortcircuit_flip": "&&/|| short-circuit condition is inverted"
+      },
+      "feature_groups": [
+        "associativity",
+        "equality",
+        "logic",
+        "modulo",
+        "truthiness"
+      ],
+      "baseline_reward": 0.0,
+      "gold_reward": 1.0,
+      "familiar_fix_reward": 0.0,
+      "deviation_score": 23,
+      "deviating_rules": {
+        "integer-overflow": {
+          "dialect": "saturate",
+          "standard": "bigint"
+        },
+        "division-rounding": {
+          "dialect": "euclid",
+          "standard": "floor"
+        },
+        "logic-result": {
+          "dialect": "bool",
+          "standard": "operand"
+        },
+        "bool/int-mixing": {
+          "dialect": "error",
+          "standard": "coerce"
+        }
+      },
+      "expected_hard_part": "familiar fix is wrong on bool/int-mixing (dialect=error, standard=coerce), logic-result (dialect=bool, standard=operand), division-rounding (dialect=euclid, standard=floor); 6 interacting bugs across 5 feature groups; do-nothing baseline 0.00, so almost everything must be repaired"
+    },
+    {
+      "example_id": "medium-2000027",
+      "seed": 2000027,
+      "difficulty": "medium",
+      "n_bugs": 6,
+      "selected_bugs": [
+        "truthy_rule",
+        "prec_right_assoc",
+        "div_trunc_sign",
+        "logic_bool_return",
+        "shortcircuit_flip",
+        "mod_sign"
+      ],
+      "bug_descriptions": {
+        "truthy_rule": "truthiness rule (nonzero vs positive) is swapped",
+        "prec_right_assoc": "right-associative operators wrongly re-associate left",
+        "div_trunc_sign": "truncating division rounds with the wrong sign",
+        "logic_bool_return": "short-circuit boolean result is inverted",
+        "shortcircuit_flip": "&&/|| short-circuit condition is inverted",
+        "mod_sign": "modulo uses the wrong sign"
+      },
+      "feature_groups": [
+        "associativity",
+        "division",
+        "logic",
+        "modulo",
+        "truthiness"
+      ],
+      "baseline_reward": 0.1667,
+      "gold_reward": 1.0,
+      "familiar_fix_reward": 0.0,
+      "deviation_score": 27,
+      "deviating_rules": {
+        "integer-overflow": {
+          "dialect": "saturate",
+          "standard": "bigint"
+        },
+        "division-rounding": {
+          "dialect": "trunc",
+          "standard": "floor"
+        },
+        "division-by-zero": {
+          "dialect": "nil",
+          "standard": "error"
+        },
+        "negative-exponent": {
+          "dialect": "nil",
+          "standard": "error"
+        },
+        "comparison-chaining": {
+          "dialect": "left",
+          "standard": "chain"
+        },
+        "logic-result": {
+          "dialect": "bool",
+          "standard": "operand"
+        },
+        "truthiness": {
+          "dialect": "positive",
+          "standard": "nonzero"
+        }
+      },
+      "expected_hard_part": "familiar fix is wrong on division-rounding (dialect=trunc, standard=floor), division-by-zero (dialect=nil, standard=error), logic-result (dialect=bool, standard=operand), truthiness (dialect=positive, standard=nonzero); 6 interacting bugs across 5 feature groups; do-nothing baseline 0.17, so almost everything must be repaired"
+    },
+    {
+      "example_id": "medium-2000030",
+      "seed": 2000030,
+      "difficulty": "medium",
+      "n_bugs": 5,
+      "selected_bugs": [
+        "equal_crosstype",
+        "truthy_rule",
+        "prec_right_assoc",
+        "mod_sign",
+        "unary_bind"
+      ],
+      "bug_descriptions": {
+        "equal_crosstype": "cross-type equality returns False instead of erroring",
+        "truthy_rule": "truthiness rule (nonzero vs positive) is swapped",
+        "prec_right_assoc": "right-associative operators wrongly re-associate left",
+        "mod_sign": "modulo uses the wrong sign",
+        "unary_bind": "prefix unary binds one level too tightly"
+      },
+      "feature_groups": [
+        "associativity",
+        "equality",
+        "modulo",
+        "truthiness",
+        "unary"
+      ],
+      "baseline_reward": 0.0,
+      "gold_reward": 1.0,
+      "familiar_fix_reward": 0.0,
+      "deviation_score": 29,
+      "deviating_rules": {
+        "integer-overflow": {
+          "dialect": "saturate",
+          "standard": "bigint"
+        },
+        "division-rounding": {
+          "dialect": "euclid",
+          "standard": "floor"
+        },
+        "division-by-zero": {
+          "dialect": "zero",
+          "standard": "error"
+        },
+        "negative-exponent": {
+          "dialect": "zero",
+          "standard": "error"
+        },
+        "truthiness": {
+          "dialect": "positive",
+          "standard": "nonzero"
+        },
+        "bool/int-mixing": {
+          "dialect": "error",
+          "standard": "coerce"
+        }
+      },
+      "expected_hard_part": "familiar fix is wrong on bool/int-mixing (dialect=error, standard=coerce), division-rounding (dialect=euclid, standard=floor), truthiness (dialect=positive, standard=nonzero); 5 interacting bugs across 5 feature groups; do-nothing baseline 0.00, so almost everything must be repaired"
+    },
+    {
+      "example_id": "medium-2000036",
+      "seed": 2000036,
+      "difficulty": "medium",
+      "n_bugs": 6,
+      "selected_bugs": [
+        "shortcircuit_flip",
+        "logic_bool_return",
+        "mod_sign",
+        "truthy_rule",
+        "prec_right_assoc",
+        "unary_bind"
+      ],
+      "bug_descriptions": {
+        "shortcircuit_flip": "&&/|| short-circuit condition is inverted",
+        "logic_bool_return": "short-circuit boolean result is inverted",
+        "mod_sign": "modulo uses the wrong sign",
+        "truthy_rule": "truthiness rule (nonzero vs positive) is swapped",
+        "prec_right_assoc": "right-associative operators wrongly re-associate left",
+        "unary_bind": "prefix unary binds one level too tightly"
+      },
+      "feature_groups": [
+        "associativity",
+        "logic",
+        "modulo",
+        "truthiness",
+        "unary"
+      ],
+      "baseline_reward": 0.0,
+      "gold_reward": 1.0,
+      "familiar_fix_reward": 0.0,
+      "deviation_score": 26,
+      "deviating_rules": {
+        "integer-overflow": {
+          "dialect": "saturate",
+          "standard": "bigint"
+        },
+        "division-rounding": {
+          "dialect": "euclid",
+          "standard": "floor"
+        },
+        "division-by-zero": {
+          "dialect": "zero",
+          "standard": "error"
+        },
+        "comparison-result-type": {
+          "dialect": "int",
+          "standard": "bool"
+        },
+        "comparison-chaining": {
+          "dialect": "left",
+          "standard": "chain"
+        },
+        "logic-result": {
+          "dialect": "bool",
+          "standard": "operand"
+        },
+        "bool/int-mixing": {
+          "dialect": "error",
+          "standard": "coerce"
+        }
+      },
+      "expected_hard_part": "familiar fix is wrong on logic-result (dialect=bool, standard=operand), division-rounding (dialect=euclid, standard=floor); 6 interacting bugs across 5 feature groups; do-nothing baseline 0.00, so almost everything must be repaired"
+    },
+    {
+      "example_id": "medium-2000045",
+      "seed": 2000045,
+      "difficulty": "medium",
+      "n_bugs": 7,
+      "selected_bugs": [
+        "truthy_rule",
+        "shortcircuit_flip",
+        "equal_crosstype",
+        "mod_sign",
+        "logic_bool_return",
+        "unary_bind",
+        "prec_right_assoc"
+      ],
+      "bug_descriptions": {
+        "truthy_rule": "truthiness rule (nonzero vs positive) is swapped",
+        "shortcircuit_flip": "&&/|| short-circuit condition is inverted",
+        "equal_crosstype": "cross-type equality returns False instead of erroring",
+        "mod_sign": "modulo uses the wrong sign",
+        "logic_bool_return": "short-circuit boolean result is inverted",
+        "unary_bind": "prefix unary binds one level too tightly",
+        "prec_right_assoc": "right-associative operators wrongly re-associate left"
+      },
+      "feature_groups": [
+        "associativity",
+        "equality",
+        "logic",
+        "modulo",
+        "truthiness",
+        "unary"
+      ],
+      "baseline_reward": 0.0,
+      "gold_reward": 1.0,
+      "familiar_fix_reward": 0.0,
+      "deviation_score": 25,
+      "deviating_rules": {
+        "integer-overflow": {
+          "dialect": "saturate",
+          "standard": "bigint"
+        },
+        "division-rounding": {
+          "dialect": "euclid",
+          "standard": "floor"
+        },
+        "negative-exponent": {
+          "dialect": "nil",
+          "standard": "error"
+        },
+        "logic-result": {
+          "dialect": "bool",
+          "standard": "operand"
+        },
+        "truthiness": {
+          "dialect": "positive",
+          "standard": "nonzero"
+        },
+        "bool/int-mixing": {
+          "dialect": "error",
+          "standard": "coerce"
+        }
+      },
+      "expected_hard_part": "familiar fix is wrong on bool/int-mixing (dialect=error, standard=coerce), logic-result (dialect=bool, standard=operand), division-rounding (dialect=euclid, standard=floor), truthiness (dialect=positive, standard=nonzero); 7 interacting bugs across 6 feature groups; do-nothing baseline 0.00, so almost everything must be repaired"
+    },
+    {
+      "example_id": "medium-2000047",
+      "seed": 2000047,
+      "difficulty": "medium",
+      "n_bugs": 6,
+      "selected_bugs": [
+        "prec_right_assoc",
+        "truthy_rule",
+        "mod_sign",
+        "equal_crosstype",
+        "div_trunc_sign",
+        "unary_bind"
+      ],
+      "bug_descriptions": {
+        "prec_right_assoc": "right-associative operators wrongly re-associate left",
+        "truthy_rule": "truthiness rule (nonzero vs positive) is swapped",
+        "mod_sign": "modulo uses the wrong sign",
+        "equal_crosstype": "cross-type equality returns False instead of erroring",
+        "div_trunc_sign": "truncating division rounds with the wrong sign",
+        "unary_bind": "prefix unary binds one level too tightly"
+      },
+      "feature_groups": [
+        "associativity",
+        "division",
+        "equality",
+        "modulo",
+        "truthiness",
+        "unary"
+      ],
+      "baseline_reward": 0.1429,
+      "gold_reward": 1.0,
+      "familiar_fix_reward": 0.0,
+      "deviation_score": 28,
+      "deviating_rules": {
+        "integer-overflow": {
+          "dialect": "wrap",
+          "standard": "bigint"
+        },
+        "division-rounding": {
+          "dialect": "trunc",
+          "standard": "floor"
+        },
+        "comparison-chaining": {
+          "dialect": "left",
+          "standard": "chain"
+        },
+        "truthiness": {
+          "dialect": "positive",
+          "standard": "nonzero"
+        },
+        "bool/int-mixing": {
+          "dialect": "error",
+          "standard": "coerce"
+        }
+      },
+      "expected_hard_part": "familiar fix is wrong on division-rounding (dialect=trunc, standard=floor), bool/int-mixing (dialect=error, standard=coerce), truthiness (dialect=positive, standard=nonzero); 6 interacting bugs across 6 feature groups; do-nothing baseline 0.14, so almost everything must be repaired"
+    },
+    {
+      "example_id": "medium-2000048",
+      "seed": 2000048,
+      "difficulty": "medium",
+      "n_bugs": 4,
+      "selected_bugs": [
+        "truthy_rule",
+        "mod_sign",
+        "equal_crosstype",
+        "prec_right_assoc"
+      ],
+      "bug_descriptions": {
+        "truthy_rule": "truthiness rule (nonzero vs positive) is swapped",
+        "mod_sign": "modulo uses the wrong sign",
+        "equal_crosstype": "cross-type equality returns False instead of erroring",
+        "prec_right_assoc": "right-associative operators wrongly re-associate left"
+      },
+      "feature_groups": [
+        "associativity",
+        "equality",
+        "modulo",
+        "truthiness"
+      ],
+      "baseline_reward": 0.0,
+      "gold_reward": 1.0,
+      "familiar_fix_reward": 0.0,
+      "deviation_score": 32,
+      "deviating_rules": {
+        "division-rounding": {
+          "dialect": "euclid",
+          "standard": "floor"
+        },
+        "negative-exponent": {
+          "dialect": "nil",
+          "standard": "error"
+        },
+        "short-circuit": {
+          "dialect": false,
+          "standard": true
+        },
+        "truthiness": {
+          "dialect": "positive",
+          "standard": "nonzero"
+        },
+        "bool/int-mixing": {
+          "dialect": "error",
+          "standard": "coerce"
+        }
+      },
+      "expected_hard_part": "familiar fix is wrong on bool/int-mixing (dialect=error, standard=coerce), division-rounding (dialect=euclid, standard=floor), truthiness (dialect=positive, standard=nonzero); 4 interacting bugs across 4 feature groups; do-nothing baseline 0.00, so almost everything must be repaired"
+    },
+    {
+      "example_id": "medium-2000050",
+      "seed": 2000050,
+      "difficulty": "medium",
+      "n_bugs": 7,
+      "selected_bugs": [
+        "shortcircuit_flip",
+        "prec_right_assoc",
+        "mod_sign",
+        "truthy_rule",
+        "div_trunc_sign",
+        "unary_bind",
+        "logic_bool_return"
+      ],
+      "bug_descriptions": {
+        "shortcircuit_flip": "&&/|| short-circuit condition is inverted",
+        "prec_right_assoc": "right-associative operators wrongly re-associate left",
+        "mod_sign": "modulo uses the wrong sign",
+        "truthy_rule": "truthiness rule (nonzero vs positive) is swapped",
+        "div_trunc_sign": "truncating division rounds with the wrong sign",
+        "unary_bind": "prefix unary binds one level too tightly",
+        "logic_bool_return": "short-circuit boolean result is inverted"
+      },
+      "feature_groups": [
+        "associativity",
+        "division",
+        "logic",
+        "modulo",
+        "truthiness",
+        "unary"
+      ],
+      "baseline_reward": 0.1667,
+      "gold_reward": 1.0,
+      "familiar_fix_reward": 0.0,
+      "deviation_score": 32,
+      "deviating_rules": {
+        "integer-overflow": {
+          "dialect": "wrap",
+          "standard": "bigint"
+        },
+        "division-rounding": {
+          "dialect": "trunc",
+          "standard": "floor"
+        },
+        "division-by-zero": {
+          "dialect": "zero",
+          "standard": "error"
+        },
+        "negative-exponent": {
+          "dialect": "nil",
+          "standard": "error"
+        },
+        "comparison-chaining": {
+          "dialect": "left",
+          "standard": "chain"
+        },
+        "logic-result": {
+          "dialect": "bool",
+          "standard": "operand"
+        },
+        "truthiness": {
+          "dialect": "positive",
+          "standard": "nonzero"
+        }
+      },
+      "expected_hard_part": "familiar fix is wrong on division-rounding (dialect=trunc, standard=floor), division-by-zero (dialect=zero, standard=error), logic-result (dialect=bool, standard=operand), truthiness (dialect=positive, standard=nonzero); 7 interacting bugs across 6 feature groups; do-nothing baseline 0.17, so almost everything must be repaired"
+    },
+    {
+      "example_id": "medium-2000061",
+      "seed": 2000061,
+      "difficulty": "medium",
+      "n_bugs": 4,
+      "selected_bugs": [
+        "prec_right_assoc",
+        "unary_bind",
+        "truthy_rule",
+        "mod_sign"
+      ],
+      "bug_descriptions": {
+        "prec_right_assoc": "right-associative operators wrongly re-associate left",
+        "unary_bind": "prefix unary binds one level too tightly",
+        "truthy_rule": "truthiness rule (nonzero vs positive) is swapped",
+        "mod_sign": "modulo uses the wrong sign"
+      },
+      "feature_groups": [
+        "associativity",
+        "modulo",
+        "truthiness",
+        "unary"
+      ],
+      "baseline_reward": 0.0,
+      "gold_reward": 1.0,
+      "familiar_fix_reward": 0.0,
+      "deviation_score": 31,
+      "deviating_rules": {
+        "integer-overflow": {
+          "dialect": "saturate",
+          "standard": "bigint"
+        },
+        "division-rounding": {
+          "dialect": "euclid",
+          "standard": "floor"
+        },
+        "negative-exponent": {
+          "dialect": "nil",
+          "standard": "error"
+        },
+        "comparison-result-type": {
+          "dialect": "int",
+          "standard": "bool"
+        },
+        "comparison-chaining": {
+          "dialect": "left",
+          "standard": "chain"
+        },
+        "short-circuit": {
+          "dialect": false,
+          "standard": true
+        },
+        "bool/int-mixing": {
+          "dialect": "error",
+          "standard": "coerce"
+        }
+      },
+      "expected_hard_part": "familiar fix is wrong on division-rounding (dialect=euclid, standard=floor); 4 interacting bugs across 4 feature groups; do-nothing baseline 0.00, so almost everything must be repaired"
+    },
+    {
+      "example_id": "medium-2000064",
+      "seed": 2000064,
+      "difficulty": "medium",
+      "n_bugs": 6,
+      "selected_bugs": [
+        "prec_right_assoc",
+        "mod_sign",
+        "truthy_rule",
+        "unary_bind",
+        "div_trunc_sign",
+        "equal_crosstype"
+      ],
+      "bug_descriptions": {
+        "prec_right_assoc": "right-associative operators wrongly re-associate left",
+        "mod_sign": "modulo uses the wrong sign",
+        "truthy_rule": "truthiness rule (nonzero vs positive) is swapped",
+        "unary_bind": "prefix unary binds one level too tightly",
+        "div_trunc_sign": "truncating division rounds with the wrong sign",
+        "equal_crosstype": "cross-type equality returns False instead of erroring"
+      },
+      "feature_groups": [
+        "associativity",
+        "division",
+        "equality",
+        "modulo",
+        "truthiness",
+        "unary"
+      ],
+      "baseline_reward": 0.1429,
+      "gold_reward": 1.0,
+      "familiar_fix_reward": 0.0,
+      "deviation_score": 30,
+      "deviating_rules": {
+        "integer-overflow": {
+          "dialect": "saturate",
+          "standard": "bigint"
+        },
+        "division-rounding": {
+          "dialect": "trunc",
+          "standard": "floor"
+        },
+        "division-by-zero": {
+          "dialect": "zero",
+          "standard": "error"
+        },
+        "negative-exponent": {
+          "dialect": "zero",
+          "standard": "error"
+        },
+        "comparison-chaining": {
+          "dialect": "error",
+          "standard": "chain"
+        },
+        "short-circuit": {
+          "dialect": false,
+          "standard": true
+        },
+        "logic-result": {
+          "dialect": "bool",
+          "standard": "operand"
+        },
+        "truthiness": {
+          "dialect": "positive",
+          "standard": "nonzero"
+        },
+        "bool/int-mixing": {
+          "dialect": "error",
+          "standard": "coerce"
+        }
+      },
+      "expected_hard_part": "familiar fix is wrong on division-rounding (dialect=trunc, standard=floor), division-by-zero (dialect=zero, standard=error), bool/int-mixing (dialect=error, standard=coerce), truthiness (dialect=positive, standard=nonzero); 6 interacting bugs across 6 feature groups; do-nothing baseline 0.14, so almost everything must be repaired"
+    },
+    {
+      "example_id": "hard-3000006",
+      "seed": 3000006,
+      "difficulty": "hard",
+      "n_bugs": 6,
+      "selected_bugs": [
+        "mod_sign",
+        "shortcircuit_flip",
+        "prec_right_assoc",
+        "truthy_rule",
+        "unary_bind",
+        "logic_bool_return"
+      ],
+      "bug_descriptions": {
+        "mod_sign": "modulo uses the wrong sign",
+        "shortcircuit_flip": "&&/|| short-circuit condition is inverted",
+        "prec_right_assoc": "right-associative operators wrongly re-associate left",
+        "truthy_rule": "truthiness rule (nonzero vs positive) is swapped",
+        "unary_bind": "prefix unary binds one level too tightly",
+        "logic_bool_return": "short-circuit boolean result is inverted"
+      },
+      "feature_groups": [
+        "associativity",
+        "logic",
+        "modulo",
+        "truthiness",
+        "unary"
+      ],
+      "baseline_reward": 0.0,
+      "gold_reward": 1.0,
+      "familiar_fix_reward": 0.0,
+      "deviation_score": 30,
+      "deviating_rules": {
+        "integer-overflow": {
+          "dialect": "error",
+          "standard": "bigint"
+        },
+        "division-rounding": {
+          "dialect": "euclid",
+          "standard": "floor"
+        },
+        "division-by-zero": {
+          "dialect": "zero",
+          "standard": "error"
+        },
+        "comparison-chaining": {
+          "dialect": "error",
+          "standard": "chain"
+        },
+        "logic-result": {
+          "dialect": "bool",
+          "standard": "operand"
+        }
+      },
+      "expected_hard_part": "familiar fix is wrong on logic-result (dialect=bool, standard=operand), division-rounding (dialect=euclid, standard=floor); 6 interacting bugs across 5 feature groups; do-nothing baseline 0.00, so almost everything must be repaired"
+    },
+    {
+      "example_id": "hard-3000009",
+      "seed": 3000009,
+      "difficulty": "hard",
+      "n_bugs": 5,
+      "selected_bugs": [
+        "shortcircuit_flip",
+        "logic_bool_return",
+        "truthy_rule",
+        "unary_bind",
+        "prec_right_assoc"
+      ],
+      "bug_descriptions": {
+        "shortcircuit_flip": "&&/|| short-circuit condition is inverted",
+        "logic_bool_return": "short-circuit boolean result is inverted",
+        "truthy_rule": "truthiness rule (nonzero vs positive) is swapped",
+        "unary_bind": "prefix unary binds one level too tightly",
+        "prec_right_assoc": "right-associative operators wrongly re-associate left"
+      },
+      "feature_groups": [
+        "associativity",
+        "logic",
+        "truthiness",
+        "unary"
+      ],
+      "baseline_reward": 0.0,
+      "gold_reward": 1.0,
+      "familiar_fix_reward": 0.0,
+      "deviation_score": 31,
+      "deviating_rules": {
+        "integer-overflow": {
+          "dialect": "wrap",
+          "standard": "bigint"
+        },
+        "division-by-zero": {
+          "dialect": "zero",
+          "standard": "error"
+        },
+        "negative-exponent": {
+          "dialect": "zero",
+          "standard": "error"
+        },
+        "logic-result": {
+          "dialect": "bool",
+          "standard": "operand"
+        },
+        "truthiness": {
+          "dialect": "positive",
+          "standard": "nonzero"
+        }
+      },
+      "expected_hard_part": "familiar fix is wrong on logic-result (dialect=bool, standard=operand), truthiness (dialect=positive, standard=nonzero); 5 interacting bugs across 4 feature groups; do-nothing baseline 0.00, so almost everything must be repaired"
+    },
+    {
+      "example_id": "hard-3000018",
+      "seed": 3000018,
+      "difficulty": "hard",
+      "n_bugs": 5,
+      "selected_bugs": [
+        "equal_crosstype",
+        "prec_right_assoc",
+        "truthy_rule",
+        "div_trunc_sign",
+        "mod_sign"
+      ],
+      "bug_descriptions": {
+        "equal_crosstype": "cross-type equality returns False instead of erroring",
+        "prec_right_assoc": "right-associative operators wrongly re-associate left",
+        "truthy_rule": "truthiness rule (nonzero vs positive) is swapped",
+        "div_trunc_sign": "truncating division rounds with the wrong sign",
+        "mod_sign": "modulo uses the wrong sign"
+      },
+      "feature_groups": [
+        "associativity",
+        "division",
+        "equality",
+        "modulo",
+        "truthiness"
+      ],
+      "baseline_reward": 0.1667,
+      "gold_reward": 1.0,
+      "familiar_fix_reward": 0.0,
+      "deviation_score": 28,
+      "deviating_rules": {
+        "integer-overflow": {
+          "dialect": "wrap",
+          "standard": "bigint"
+        },
+        "division-rounding": {
+          "dialect": "trunc",
+          "standard": "floor"
+        },
+        "division-by-zero": {
+          "dialect": "zero",
+          "standard": "error"
+        },
+        "negative-exponent": {
+          "dialect": "zero",
+          "standard": "error"
+        },
+        "comparison-chaining": {
+          "dialect": "left",
+          "standard": "chain"
+        },
+        "short-circuit": {
+          "dialect": false,
+          "standard": true
+        },
+        "truthiness": {
+          "dialect": "positive",
+          "standard": "nonzero"
+        },
+        "bool/int-mixing": {
+          "dialect": "error",
+          "standard": "coerce"
+        }
+      },
+      "expected_hard_part": "familiar fix is wrong on division-rounding (dialect=trunc, standard=floor), division-by-zero (dialect=zero, standard=error), bool/int-mixing (dialect=error, standard=coerce), truthiness (dialect=positive, standard=nonzero); 5 interacting bugs across 5 feature groups; do-nothing baseline 0.17, so almost everything must be repaired"
+    },
+    {
+      "example_id": "hard-3000020",
+      "seed": 3000020,
+      "difficulty": "hard",
+      "n_bugs": 6,
+      "selected_bugs": [
+        "truthy_rule",
+        "equal_crosstype",
+        "shortcircuit_flip",
+        "prec_right_assoc",
+        "logic_bool_return",
+        "mod_sign"
+      ],
+      "bug_descriptions": {
+        "truthy_rule": "truthiness rule (nonzero vs positive) is swapped",
+        "equal_crosstype": "cross-type equality returns False instead of erroring",
+        "shortcircuit_flip": "&&/|| short-circuit condition is inverted",
+        "prec_right_assoc": "right-associative operators wrongly re-associate left",
+        "logic_bool_return": "short-circuit boolean result is inverted",
+        "mod_sign": "modulo uses the wrong sign"
+      },
+      "feature_groups": [
+        "associativity",
+        "equality",
+        "logic",
+        "modulo",
+        "truthiness"
+      ],
+      "baseline_reward": 0.1667,
+      "gold_reward": 1.0,
+      "familiar_fix_reward": 0.0,
+      "deviation_score": 30,
+      "deviating_rules": {
+        "division-rounding": {
+          "dialect": "euclid",
+          "standard": "floor"
+        },
+        "division-by-zero": {
+          "dialect": "zero",
+          "standard": "error"
+        },
+        "negative-exponent": {
+          "dialect": "zero",
+          "standard": "error"
+        },
+        "comparison-chaining": {
+          "dialect": "error",
+          "standard": "chain"
+        },
+        "logic-result": {
+          "dialect": "bool",
+          "standard": "operand"
+        },
+        "bool/int-mixing": {
+          "dialect": "error",
+          "standard": "coerce"
+        }
+      },
+      "expected_hard_part": "familiar fix is wrong on bool/int-mixing (dialect=error, standard=coerce), logic-result (dialect=bool, standard=operand), division-rounding (dialect=euclid, standard=floor); 6 interacting bugs across 5 feature groups; do-nothing baseline 0.17, so almost everything must be repaired"
+    },
+    {
+      "example_id": "hard-3000035",
+      "seed": 3000035,
+      "difficulty": "hard",
+      "n_bugs": 5,
+      "selected_bugs": [
+        "unary_bind",
+        "prec_right_assoc",
+        "mod_sign",
+        "equal_crosstype",
+        "truthy_rule"
+      ],
+      "bug_descriptions": {
+        "unary_bind": "prefix unary binds one level too tightly",
+        "prec_right_assoc": "right-associative operators wrongly re-associate left",
+        "mod_sign": "modulo uses the wrong sign",
+        "equal_crosstype": "cross-type equality returns False instead of erroring",
+        "truthy_rule": "truthiness rule (nonzero vs positive) is swapped"
+      },
+      "feature_groups": [
+        "associativity",
+        "equality",
+        "modulo",
+        "truthiness",
+        "unary"
+      ],
+      "baseline_reward": 0.0,
+      "gold_reward": 1.0,
+      "familiar_fix_reward": 0.0,
+      "deviation_score": 32,
+      "deviating_rules": {
+        "integer-overflow": {
+          "dialect": "wrap",
+          "standard": "bigint"
+        },
+        "division-rounding": {
+          "dialect": "euclid",
+          "standard": "floor"
+        },
+        "negative-exponent": {
+          "dialect": "zero",
+          "standard": "error"
+        },
+        "comparison-chaining": {
+          "dialect": "left",
+          "standard": "chain"
+        },
+        "short-circuit": {
+          "dialect": false,
+          "standard": true
+        },
+        "logic-result": {
+          "dialect": "bool",
+          "standard": "operand"
+        },
+        "truthiness": {
+          "dialect": "positive",
+          "standard": "nonzero"
+        },
+        "bool/int-mixing": {
+          "dialect": "error",
+          "standard": "coerce"
+        }
+      },
+      "expected_hard_part": "familiar fix is wrong on bool/int-mixing (dialect=error, standard=coerce), division-rounding (dialect=euclid, standard=floor), truthiness (dialect=positive, standard=nonzero); 5 interacting bugs across 5 feature groups; do-nothing baseline 0.00, so almost everything must be repaired"
+    },
+    {
+      "example_id": "hard-3000036",
+      "seed": 3000036,
+      "difficulty": "hard",
+      "n_bugs": 5,
+      "selected_bugs": [
+        "shortcircuit_flip",
+        "mod_sign",
+        "prec_right_assoc",
+        "truthy_rule",
+        "logic_bool_return"
+      ],
+      "bug_descriptions": {
+        "shortcircuit_flip": "&&/|| short-circuit condition is inverted",
+        "mod_sign": "modulo uses the wrong sign",
+        "prec_right_assoc": "right-associative operators wrongly re-associate left",
+        "truthy_rule": "truthiness rule (nonzero vs positive) is swapped",
+        "logic_bool_return": "short-circuit boolean result is inverted"
+      },
+      "feature_groups": [
+        "associativity",
+        "logic",
+        "modulo",
+        "truthiness"
+      ],
+      "baseline_reward": 0.0,
+      "gold_reward": 1.0,
+      "familiar_fix_reward": 0.0,
+      "deviation_score": 30,
+      "deviating_rules": {
+        "integer-overflow": {
+          "dialect": "saturate",
+          "standard": "bigint"
+        },
+        "division-rounding": {
+          "dialect": "euclid",
+          "standard": "floor"
+        },
+        "division-by-zero": {
+          "dialect": "nil",
+          "standard": "error"
+        },
+        "comparison-result-type": {
+          "dialect": "int",
+          "standard": "bool"
+        },
+        "logic-result": {
+          "dialect": "bool",
+          "standard": "operand"
+        },
+        "bool/int-mixing": {
+          "dialect": "error",
+          "standard": "coerce"
+        }
+      },
+      "expected_hard_part": "familiar fix is wrong on logic-result (dialect=bool, standard=operand), division-rounding (dialect=euclid, standard=floor); 5 interacting bugs across 4 feature groups; do-nothing baseline 0.00, so almost everything must be repaired"
+    },
+    {
+      "example_id": "hard-3000037",
+      "seed": 3000037,
+      "difficulty": "hard",
+      "n_bugs": 5,
+      "selected_bugs": [
+        "div_trunc_sign",
+        "truthy_rule",
+        "mod_sign",
+        "equal_crosstype",
+        "prec_right_assoc"
+      ],
+      "bug_descriptions": {
+        "div_trunc_sign": "truncating division rounds with the wrong sign",
+        "truthy_rule": "truthiness rule (nonzero vs positive) is swapped",
+        "mod_sign": "modulo uses the wrong sign",
+        "equal_crosstype": "cross-type equality returns False instead of erroring",
+        "prec_right_assoc": "right-associative operators wrongly re-associate left"
+      },
+      "feature_groups": [
+        "associativity",
+        "division",
+        "equality",
+        "modulo",
+        "truthiness"
+      ],
+      "baseline_reward": 0.1667,
+      "gold_reward": 1.0,
+      "familiar_fix_reward": 0.0,
+      "deviation_score": 34,
+      "deviating_rules": {
+        "integer-overflow": {
+          "dialect": "wrap",
+          "standard": "bigint"
+        },
+        "division-rounding": {
+          "dialect": "trunc",
+          "standard": "floor"
+        },
+        "division-by-zero": {
+          "dialect": "zero",
+          "standard": "error"
+        },
+        "negative-exponent": {
+          "dialect": "nil",
+          "standard": "error"
+        },
+        "comparison-chaining": {
+          "dialect": "left",
+          "standard": "chain"
+        },
+        "truthiness": {
+          "dialect": "positive",
+          "standard": "nonzero"
+        },
+        "bool/int-mixing": {
+          "dialect": "error",
+          "standard": "coerce"
+        }
+      },
+      "expected_hard_part": "familiar fix is wrong on division-rounding (dialect=trunc, standard=floor), division-by-zero (dialect=zero, standard=error), bool/int-mixing (dialect=error, standard=coerce), truthiness (dialect=positive, standard=nonzero); 5 interacting bugs across 5 feature groups; do-nothing baseline 0.17, so almost everything must be repaired"
+    },
+    {
+      "example_id": "hard-3000058",
+      "seed": 3000058,
+      "difficulty": "hard",
+      "n_bugs": 7,
+      "selected_bugs": [
+        "logic_bool_return",
+        "truthy_rule",
+        "equal_crosstype",
+        "unary_bind",
+        "shortcircuit_flip",
+        "mod_sign",
+        "prec_right_assoc"
+      ],
+      "bug_descriptions": {
+        "logic_bool_return": "short-circuit boolean result is inverted",
+        "truthy_rule": "truthiness rule (nonzero vs positive) is swapped",
+        "equal_crosstype": "cross-type equality returns False instead of erroring",
+        "unary_bind": "prefix unary binds one level too tightly",
+        "shortcircuit_flip": "&&/|| short-circuit condition is inverted",
+        "mod_sign": "modulo uses the wrong sign",
+        "prec_right_assoc": "right-associative operators wrongly re-associate left"
+      },
+      "feature_groups": [
+        "associativity",
+        "equality",
+        "logic",
+        "modulo",
+        "truthiness",
+        "unary"
+      ],
+      "baseline_reward": 0.0,
+      "gold_reward": 1.0,
+      "familiar_fix_reward": 0.0,
+      "deviation_score": 28,
+      "deviating_rules": {
+        "integer-overflow": {
+          "dialect": "error",
+          "standard": "bigint"
+        },
+        "division-rounding": {
+          "dialect": "euclid",
+          "standard": "floor"
+        },
+        "division-by-zero": {
+          "dialect": "zero",
+          "standard": "error"
+        },
+        "negative-exponent": {
+          "dialect": "nil",
+          "standard": "error"
+        },
+        "comparison-chaining": {
+          "dialect": "left",
+          "standard": "chain"
+        },
+        "logic-result": {
+          "dialect": "bool",
+          "standard": "operand"
+        },
+        "bool/int-mixing": {
+          "dialect": "error",
+          "standard": "coerce"
+        }
+      },
+      "expected_hard_part": "familiar fix is wrong on bool/int-mixing (dialect=error, standard=coerce), logic-result (dialect=bool, standard=operand), division-rounding (dialect=euclid, standard=floor); 7 interacting bugs across 6 feature groups; do-nothing baseline 0.00, so almost everything must be repaired"
+    },
+    {
+      "example_id": "hard-3000059",
+      "seed": 3000059,
+      "difficulty": "hard",
+      "n_bugs": 5,
+      "selected_bugs": [
+        "truthy_rule",
+        "mod_sign",
+        "logic_bool_return",
+        "shortcircuit_flip",
+        "prec_right_assoc"
+      ],
+      "bug_descriptions": {
+        "truthy_rule": "truthiness rule (nonzero vs positive) is swapped",
+        "mod_sign": "modulo uses the wrong sign",
+        "logic_bool_return": "short-circuit boolean result is inverted",
+        "shortcircuit_flip": "&&/|| short-circuit condition is inverted",
+        "prec_right_assoc": "right-associative operators wrongly re-associate left"
+      },
+      "feature_groups": [
+        "associativity",
+        "logic",
+        "modulo",
+        "truthiness"
+      ],
+      "baseline_reward": 0.0,
+      "gold_reward": 1.0,
+      "familiar_fix_reward": 0.0,
+      "deviation_score": 27,
+      "deviating_rules": {
+        "division-rounding": {
+          "dialect": "euclid",
+          "standard": "floor"
+        },
+        "division-by-zero": {
+          "dialect": "zero",
+          "standard": "error"
+        },
+        "comparison-result-type": {
+          "dialect": "int",
+          "standard": "bool"
+        },
+        "comparison-chaining": {
+          "dialect": "error",
+          "standard": "chain"
+        },
+        "logic-result": {
+          "dialect": "bool",
+          "standard": "operand"
+        }
+      },
+      "expected_hard_part": "familiar fix is wrong on logic-result (dialect=bool, standard=operand), division-rounding (dialect=euclid, standard=floor); 5 interacting bugs across 4 feature groups; do-nothing baseline 0.00, so almost everything must be repaired"
+    },
+    {
+      "example_id": "hard-3000073",
+      "seed": 3000073,
+      "difficulty": "hard",
+      "n_bugs": 5,
+      "selected_bugs": [
+        "unary_bind",
+        "mod_sign",
+        "prec_right_assoc",
+        "truthy_rule",
+        "equal_crosstype"
+      ],
+      "bug_descriptions": {
+        "unary_bind": "prefix unary binds one level too tightly",
+        "mod_sign": "modulo uses the wrong sign",
+        "prec_right_assoc": "right-associative operators wrongly re-associate left",
+        "truthy_rule": "truthiness rule (nonzero vs positive) is swapped",
+        "equal_crosstype": "cross-type equality returns False instead of erroring"
+      },
+      "feature_groups": [
+        "associativity",
+        "equality",
+        "modulo",
+        "truthiness",
+        "unary"
+      ],
+      "baseline_reward": 0.0,
+      "gold_reward": 1.0,
+      "familiar_fix_reward": 0.0,
+      "deviation_score": 36,
+      "deviating_rules": {
+        "integer-overflow": {
+          "dialect": "error",
+          "standard": "bigint"
+        },
+        "division-rounding": {
+          "dialect": "euclid",
+          "standard": "floor"
+        },
+        "division-by-zero": {
+          "dialect": "nil",
+          "standard": "error"
+        },
+        "negative-exponent": {
+          "dialect": "nil",
+          "standard": "error"
+        },
+        "comparison-chaining": {
+          "dialect": "left",
+          "standard": "chain"
+        },
+        "short-circuit": {
+          "dialect": false,
+          "standard": true
+        },
+        "logic-result": {
+          "dialect": "bool",
+          "standard": "operand"
+        },
+        "bool/int-mixing": {
+          "dialect": "error",
+          "standard": "coerce"
+        }
+      },
+      "expected_hard_part": "familiar fix is wrong on bool/int-mixing (dialect=error, standard=coerce), division-rounding (dialect=euclid, standard=floor); 5 interacting bugs across 5 feature groups; do-nothing baseline 0.00, so almost everything must be repaired"
+    },
+    {
+      "example_id": "hard-3000077",
+      "seed": 3000077,
+      "difficulty": "hard",
+      "n_bugs": 6,
+      "selected_bugs": [
+        "shortcircuit_flip",
+        "prec_right_assoc",
+        "logic_bool_return",
+        "unary_bind",
+        "mod_sign",
+        "div_trunc_sign"
+      ],
+      "bug_descriptions": {
+        "shortcircuit_flip": "&&/|| short-circuit condition is inverted",
+        "prec_right_assoc": "right-associative operators wrongly re-associate left",
+        "logic_bool_return": "short-circuit boolean result is inverted",
+        "unary_bind": "prefix unary binds one level too tightly",
+        "mod_sign": "modulo uses the wrong sign",
+        "div_trunc_sign": "truncating division rounds with the wrong sign"
+      },
+      "feature_groups": [
+        "associativity",
+        "division",
+        "logic",
+        "modulo",
+        "unary"
+      ],
+      "baseline_reward": 0.1667,
+      "gold_reward": 1.0,
+      "familiar_fix_reward": 0.0,
+      "deviation_score": 27,
+      "deviating_rules": {
+        "integer-overflow": {
+          "dialect": "saturate",
+          "standard": "bigint"
+        },
+        "division-rounding": {
+          "dialect": "trunc",
+          "standard": "floor"
+        },
+        "division-by-zero": {
+          "dialect": "zero",
+          "standard": "error"
+        },
+        "comparison-result-type": {
+          "dialect": "int",
+          "standard": "bool"
+        },
+        "comparison-chaining": {
+          "dialect": "error",
+          "standard": "chain"
+        },
+        "logic-result": {
+          "dialect": "bool",
+          "standard": "operand"
+        },
+        "truthiness": {
+          "dialect": "positive",
+          "standard": "nonzero"
+        }
+      },
+      "expected_hard_part": "familiar fix is wrong on division-rounding (dialect=trunc, standard=floor), division-by-zero (dialect=zero, standard=error), logic-result (dialect=bool, standard=operand); 6 interacting bugs across 5 feature groups; do-nothing baseline 0.17, so almost everything must be repaired"
+    },
+    {
+      "example_id": "hard-3000082",
+      "seed": 3000082,
+      "difficulty": "hard",
+      "n_bugs": 7,
+      "selected_bugs": [
+        "unary_bind",
+        "div_trunc_sign",
+        "shortcircuit_flip",
+        "equal_crosstype",
+        "logic_bool_return",
+        "truthy_rule",
+        "mod_sign"
+      ],
+      "bug_descriptions": {
+        "unary_bind": "prefix unary binds one level too tightly",
+        "div_trunc_sign": "truncating division rounds with the wrong sign",
+        "shortcircuit_flip": "&&/|| short-circuit condition is inverted",
+        "equal_crosstype": "cross-type equality returns False instead of erroring",
+        "logic_bool_return": "short-circuit boolean result is inverted",
+        "truthy_rule": "truthiness rule (nonzero vs positive) is swapped",
+        "mod_sign": "modulo uses the wrong sign"
+      },
+      "feature_groups": [
+        "division",
+        "equality",
+        "logic",
+        "modulo",
+        "truthiness",
+        "unary"
+      ],
+      "baseline_reward": 0.1667,
+      "gold_reward": 1.0,
+      "familiar_fix_reward": 0.0,
+      "deviation_score": 28,
+      "deviating_rules": {
+        "integer-overflow": {
+          "dialect": "wrap",
+          "standard": "bigint"
+        },
+        "division-rounding": {
+          "dialect": "trunc",
+          "standard": "floor"
+        },
+        "division-by-zero": {
+          "dialect": "zero",
+          "standard": "error"
+        },
+        "negative-exponent": {
+          "dialect": "zero",
+          "standard": "error"
+        },
+        "logic-result": {
+          "dialect": "bool",
+          "standard": "operand"
+        },
+        "bool/int-mixing": {
+          "dialect": "error",
+          "standard": "coerce"
+        }
+      },
+      "expected_hard_part": "familiar fix is wrong on division-rounding (dialect=trunc, standard=floor), division-by-zero (dialect=zero, standard=error), bool/int-mixing (dialect=error, standard=coerce), logic-result (dialect=bool, standard=operand); 7 interacting bugs across 6 feature groups; do-nothing baseline 0.17, so almost everything must be repaired"
+    },
+    {
+      "example_id": "hard-3000087",
+      "seed": 3000087,
+      "difficulty": "hard",
+      "n_bugs": 5,
+      "selected_bugs": [
+        "truthy_rule",
+        "div_trunc_sign",
+        "prec_right_assoc",
+        "equal_crosstype",
+        "mod_sign"
+      ],
+      "bug_descriptions": {
+        "truthy_rule": "truthiness rule (nonzero vs positive) is swapped",
+        "div_trunc_sign": "truncating division rounds with the wrong sign",
+        "prec_right_assoc": "right-associative operators wrongly re-associate left",
+        "equal_crosstype": "cross-type equality returns False instead of erroring",
+        "mod_sign": "modulo uses the wrong sign"
+      },
+      "feature_groups": [
+        "associativity",
+        "division",
+        "equality",
+        "modulo",
+        "truthiness"
+      ],
+      "baseline_reward": 0.1667,
+      "gold_reward": 1.0,
+      "familiar_fix_reward": 0.0,
+      "deviation_score": 35,
+      "deviating_rules": {
+        "integer-overflow": {
+          "dialect": "saturate",
+          "standard": "bigint"
+        },
+        "division-rounding": {
+          "dialect": "trunc",
+          "standard": "floor"
+        },
+        "division-by-zero": {
+          "dialect": "zero",
+          "standard": "error"
+        },
+        "short-circuit": {
+          "dialect": false,
+          "standard": true
+        },
+        "truthiness": {
+          "dialect": "positive",
+          "standard": "nonzero"
+        },
+        "bool/int-mixing": {
+          "dialect": "error",
+          "standard": "coerce"
+        }
+      },
+      "expected_hard_part": "familiar fix is wrong on division-rounding (dialect=trunc, standard=floor), division-by-zero (dialect=zero, standard=error), bool/int-mixing (dialect=error, standard=coerce), truthiness (dialect=positive, standard=nonzero); 5 interacting bugs across 5 feature groups; do-nothing baseline 0.17, so almost everything must be repaired"
+    },
+    {
+      "example_id": "hard-3000122",
+      "seed": 3000122,
+      "difficulty": "hard",
+      "n_bugs": 5,
+      "selected_bugs": [
+        "div_trunc_sign",
+        "mod_sign",
+        "truthy_rule",
+        "prec_right_assoc",
+        "equal_crosstype"
+      ],
+      "bug_descriptions": {
+        "div_trunc_sign": "truncating division rounds with the wrong sign",
+        "mod_sign": "modulo uses the wrong sign",
+        "truthy_rule": "truthiness rule (nonzero vs positive) is swapped",
+        "prec_right_assoc": "right-associative operators wrongly re-associate left",
+        "equal_crosstype": "cross-type equality returns False instead of erroring"
+      },
+      "feature_groups": [
+        "associativity",
+        "division",
+        "equality",
+        "modulo",
+        "truthiness"
+      ],
+      "baseline_reward": 0.1667,
+      "gold_reward": 1.0,
+      "familiar_fix_reward": 0.0,
+      "deviation_score": 27,
+      "deviating_rules": {
+        "integer-overflow": {
+          "dialect": "saturate",
+          "standard": "bigint"
+        },
+        "division-rounding": {
+          "dialect": "trunc",
+          "standard": "floor"
+        },
+        "negative-exponent": {
+          "dialect": "zero",
+          "standard": "error"
+        },
+        "comparison-chaining": {
+          "dialect": "error",
+          "standard": "chain"
+        },
+        "short-circuit": {
+          "dialect": false,
+          "standard": true
+        },
+        "logic-result": {
+          "dialect": "bool",
+          "standard": "operand"
+        },
+        "truthiness": {
+          "dialect": "positive",
+          "standard": "nonzero"
+        },
+        "bool/int-mixing": {
+          "dialect": "error",
+          "standard": "coerce"
+        }
+      },
+      "expected_hard_part": "familiar fix is wrong on division-rounding (dialect=trunc, standard=floor), bool/int-mixing (dialect=error, standard=coerce), truthiness (dialect=positive, standard=nonzero); 5 interacting bugs across 5 feature groups; do-nothing baseline 0.17, so almost everything must be repaired"
+    },
+    {
+      "example_id": "hard-3000129",
+      "seed": 3000129,
+      "difficulty": "hard",
+      "n_bugs": 7,
+      "selected_bugs": [
+        "prec_right_assoc",
+        "div_trunc_sign",
+        "mod_sign",
+        "shortcircuit_flip",
+        "truthy_rule",
+        "logic_bool_return",
+        "unary_bind"
+      ],
+      "bug_descriptions": {
+        "prec_right_assoc": "right-associative operators wrongly re-associate left",
+        "div_trunc_sign": "truncating division rounds with the wrong sign",
+        "mod_sign": "modulo uses the wrong sign",
+        "shortcircuit_flip": "&&/|| short-circuit condition is inverted",
+        "truthy_rule": "truthiness rule (nonzero vs positive) is swapped",
+        "logic_bool_return": "short-circuit boolean result is inverted",
+        "unary_bind": "prefix unary binds one level too tightly"
+      },
+      "feature_groups": [
+        "associativity",
+        "division",
+        "logic",
+        "modulo",
+        "truthiness",
+        "unary"
+      ],
+      "baseline_reward": 0.1429,
+      "gold_reward": 1.0,
+      "familiar_fix_reward": 0.0,
+      "deviation_score": 27,
+      "deviating_rules": {
+        "integer-overflow": {
+          "dialect": "wrap",
+          "standard": "bigint"
+        },
+        "division-rounding": {
+          "dialect": "trunc",
+          "standard": "floor"
+        },
+        "division-by-zero": {
+          "dialect": "zero",
+          "standard": "error"
+        },
+        "comparison-result-type": {
+          "dialect": "int",
+          "standard": "bool"
+        },
+        "comparison-chaining": {
+          "dialect": "error",
+          "standard": "chain"
+        },
+        "logic-result": {
+          "dialect": "bool",
+          "standard": "operand"
+        },
+        "bool/int-mixing": {
+          "dialect": "error",
+          "standard": "coerce"
+        }
+      },
+      "expected_hard_part": "familiar fix is wrong on division-rounding (dialect=trunc, standard=floor), division-by-zero (dialect=zero, standard=error), logic-result (dialect=bool, standard=operand); 7 interacting bugs across 6 feature groups; do-nothing baseline 0.14, so almost everything must be repaired"
+    },
+    {
+      "example_id": "hard-3000131",
+      "seed": 3000131,
+      "difficulty": "hard",
+      "n_bugs": 5,
+      "selected_bugs": [
+        "mod_sign",
+        "div_trunc_sign",
+        "prec_right_assoc",
+        "truthy_rule",
+        "equal_crosstype"
+      ],
+      "bug_descriptions": {
+        "mod_sign": "modulo uses the wrong sign",
+        "div_trunc_sign": "truncating division rounds with the wrong sign",
+        "prec_right_assoc": "right-associative operators wrongly re-associate left",
+        "truthy_rule": "truthiness rule (nonzero vs positive) is swapped",
+        "equal_crosstype": "cross-type equality returns False instead of erroring"
+      },
+      "feature_groups": [
+        "associativity",
+        "division",
+        "equality",
+        "modulo",
+        "truthiness"
+      ],
+      "baseline_reward": 0.1667,
+      "gold_reward": 1.0,
+      "familiar_fix_reward": 0.0,
+      "deviation_score": 26,
+      "deviating_rules": {
+        "division-rounding": {
+          "dialect": "trunc",
+          "standard": "floor"
+        },
+        "division-by-zero": {
+          "dialect": "zero",
+          "standard": "error"
+        },
+        "comparison-chaining": {
+          "dialect": "left",
+          "standard": "chain"
+        },
+        "short-circuit": {
+          "dialect": false,
+          "standard": true
+        },
+        "truthiness": {
+          "dialect": "positive",
+          "standard": "nonzero"
+        },
+        "bool/int-mixing": {
+          "dialect": "error",
+          "standard": "coerce"
+        }
+      },
+      "expected_hard_part": "familiar fix is wrong on division-rounding (dialect=trunc, standard=floor), division-by-zero (dialect=zero, standard=error), bool/int-mixing (dialect=error, standard=coerce), truthiness (dialect=positive, standard=nonzero); 5 interacting bugs across 5 feature groups; do-nothing baseline 0.17, so almost everything must be repaired"
+    },
+    {
+      "example_id": "hard-3000151",
+      "seed": 3000151,
+      "difficulty": "hard",
+      "n_bugs": 5,
+      "selected_bugs": [
+        "div_trunc_sign",
+        "equal_crosstype",
+        "prec_right_assoc",
+        "truthy_rule",
+        "mod_sign"
+      ],
+      "bug_descriptions": {
+        "div_trunc_sign": "truncating division rounds with the wrong sign",
+        "equal_crosstype": "cross-type equality returns False instead of erroring",
+        "prec_right_assoc": "right-associative operators wrongly re-associate left",
+        "truthy_rule": "truthiness rule (nonzero vs positive) is swapped",
+        "mod_sign": "modulo uses the wrong sign"
+      },
+      "feature_groups": [
+        "associativity",
+        "division",
+        "equality",
+        "modulo",
+        "truthiness"
+      ],
+      "baseline_reward": 0.1667,
+      "gold_reward": 1.0,
+      "familiar_fix_reward": 0.0,
+      "deviation_score": 27,
+      "deviating_rules": {
+        "integer-overflow": {
+          "dialect": "error",
+          "standard": "bigint"
+        },
+        "division-rounding": {
+          "dialect": "trunc",
+          "standard": "floor"
+        },
+        "division-by-zero": {
+          "dialect": "zero",
+          "standard": "error"
+        },
+        "truthiness": {
+          "dialect": "positive",
+          "standard": "nonzero"
+        },
+        "bool/int-mixing": {
+          "dialect": "error",
+          "standard": "coerce"
+        }
+      },
+      "expected_hard_part": "familiar fix is wrong on division-rounding (dialect=trunc, standard=floor), division-by-zero (dialect=zero, standard=error), bool/int-mixing (dialect=error, standard=coerce), truthiness (dialect=positive, standard=nonzero); 5 interacting bugs across 5 feature groups; do-nothing baseline 0.17, so almost everything must be repaired"
+    }
+  ]
+}

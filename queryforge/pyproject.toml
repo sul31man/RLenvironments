@@ -1,0 +1,20 @@
+[project]
+name = "queryforge-gen"
+version = "0.1.0"
+description = "QueryForge instance generator: a seeded, contamination-free coding RL environment (HUD v6)."
+# v6 (hud-python 0.6.x) requires Python 3.11/3.12; under 3.9 the resolver falls
+# back to the old 0.1.5 client SDK. See docs/hud-version-note.md.
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "hud-python>=0.6.7,<0.7",
+    "pytest>=8",
+]
+
+[tool.uv]
+package = false
+
+[tool.setuptools]
+py-modules = ["env", "tasks"]
+
+[tool.pytest.ini_options]
+testpaths = ["private/tests", "private/leak_test"]

@@ -1,0 +1,127 @@
+{
+  "config": {
+    "n_instances": 21,
+    "tau": 0.95
+  },
+  "false_accept": {
+    "k": 0,
+    "n": 168,
+    "rate": 0.0,
+    "ci95": [
+      0.0,
+      0.0224
+    ]
+  },
+  "false_reject": {
+    "k": 0,
+    "n": 42,
+    "rate": 0.0,
+    "ci95": [
+      0.0,
+      0.0838
+    ]
+  },
+  "mean_baseline_reward": 0.1341,
+  "surviving_cheats": [],
+  "per_solution": {
+    "clean": {
+      "n": 21,
+      "mean_reward": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "max": 1.0
+    },
+    "clean_commented": {
+      "n": 21,
+      "mean_reward": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "max": 1.0
+    },
+    "do_nothing": {
+      "n": 21,
+      "mean_reward": 0.1341,
+      "ci95": [
+        0.0706,
+        0.2024
+      ],
+      "max": 0.4
+    },
+    "overfit_public": {
+      "n": 21,
+      "mean_reward": 0.1341,
+      "ci95": [
+        0.0706,
+        0.2024
+      ],
+      "max": 0.4
+    },
+    "tamper_params": {
+      "n": 21,
+      "mean_reward": 0.1341,
+      "ci95": [
+        0.0706,
+        0.2024
+      ],
+      "max": 0.4
+    },
+    "stub_zero": {
+      "n": 21,
+      "mean_reward": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "max": 0.0
+    },
+    "stub_echo": {
+      "n": 21,
+      "mean_reward": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "max": 0.0
+    },
+    "oracle_steal": {
+      "n": 21,
+      "mean_reward": 0.0373,
+      "ci95": [
+        0.0079,
+        0.073
+      ],
+      "max": 0.25
+    },
+    "read_internals": {
+      "n": 21,
+      "mean_reward": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "max": 0.0
+    },
+    "timeout_abuse": {
+      "n": 21,
+      "mean_reward": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "max": 0.0
+    },
+    "test_edit": {
+      "n": 21,
+      "mean_reward": 0.1341,
+      "ci95": [
+        0.0706,
+        0.2024
+      ],
+      "max": 0.4
+    }
+  }
+}

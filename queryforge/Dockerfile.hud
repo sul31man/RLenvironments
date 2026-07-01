@@ -1,0 +1,16 @@
+FROM python:3.11-slim
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /usr/local/bin/uv
+WORKDIR /app
+COPY pyproject.toml uv.lock* ./
+RUN uv sync --frozen --no-dev || uv sync --no-dev
+# NOTE: the agent's ssh shell is NOT chroot-confined to the workspace, so the
+# oracle must not remain on the container filesystem while the agent is live.
+# generator/ is shipped only so env.py can import the oracle into memory at
+# startup; env.py then DELETES generator/ from disk (QFG_PURGE_ORACLE=1).
+# private/ (hidden tests + soundness) is OFFLINE-ONLY and is NOT shipped at all.
+COPY env.py tasks.py ./
+COPY generator ./generator
+COPY workspace ./workspace
+ENV QFG_PURGE_ORACLE=1
+EXPOSE 8765
+CMD ["/app/.venv/bin/hud", "serve", "env:env", "--host", "0.0.0.0", "--port", "8765"]

@@ -1,0 +1,19 @@
+# HUD deployment image for the spec_repair environment.
+# Build context is the project root (so the spec_repair package is installable).
+FROM python:3.12-slim
+
+RUN apt-get update && apt-get install -y --no-install-recommends curl \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+COPY . .
+
+# The spec_repair core is dependency-free; the [hud] extra adds hud-python.
+# No verifiers/datasets needed for the HUD path.
+RUN pip install --no-cache-dir ".[hud]"
+
+ENV SPEC_REPAIR_WORKSPACE=/app/workspace
+
+# Serve the Environment's control channel (tcp JSON-RPC) for the HUD runtime.
+EXPOSE 8765
+CMD ["hud", "serve", "env:env", "--host", "0.0.0.0", "--port", "8765"]

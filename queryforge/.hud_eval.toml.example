@@ -1,0 +1,10 @@
+# Rate-limit guard (see docs/eval-runbook.md). 50 long-horizon
+# tasks x parallel agents can burn tokens fast; caps below apply to a bare
+# `hud eval`. CLI flags override; do NOT use --full for first runs.
+[eval]
+all = false
+max_concurrent = 2
+max_steps = 30
+group_size = 1
+[claude]
+max_tokens = 8192

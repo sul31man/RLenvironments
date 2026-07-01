@@ -1,0 +1,28 @@
+[project]
+name = "spec-repair"
+version = "0.1.0"
+description = "Long-horizon agentic RL environment: debug a buggy multi-module interpreter to a spec"
+readme = "README.md"
+tags = ["multi-turn", "long-horizon", "agent", "tools", "code", "debugging", "eval", "train"]
+requires-python = ">=3.10,<3.14"   # verifiers does not support 3.14
+# The core (engine, project_gen, testgen, instance, sandbox) is pure stdlib, so
+# the HUD container, the graders, AND the whole soundness/difficulty proof need
+# no third-party deps. The verifiers integration and the HUD adapter are optional
+# extras, pinned to the exact versions the receipts were produced with.
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<9"]
+verifiers = ["verifiers==0.1.14", "datasets==4.6.1"]
+hud = ["hud-python==0.6.7"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["spec_repair"]
+
+[tool.verifiers.eval]
+num_examples = 6
+rollouts_per_example = 2

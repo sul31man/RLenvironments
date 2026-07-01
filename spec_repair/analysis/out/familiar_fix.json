@@ -1,0 +1,21 @@
+{
+  "n_instances": 50,
+  "familiar_fix_reward": {
+    "mean": 0.0,
+    "median": 0.0,
+    "min": 0.0,
+    "max": 0.0
+  },
+  "gold_reward": 1.0,
+  "per_feature_familiar_failure_rate": {
+    "associativity": 1.0,
+    "division": 1.0,
+    "equality": 1.0,
+    "logic": 1.0,
+    "modulo": 1.0,
+    "precedence": 1.0,
+    "truthiness": 1.0,
+    "unary": 1.0
+  },
+  "verdict": "A confident standard-semantics solution scores far below gold on the dialect's hidden tests - the env pushes models OOD: a familiar approach is a complete, wrong answer, not a timeout."
+}

@@ -1,0 +1,9 @@
+.venv/
+.git/
+__pycache__/
+*.pyc
+.pytest_cache/
+/.hud_eval.toml
+docs/
+private/__pycache__/
+/_reserve/

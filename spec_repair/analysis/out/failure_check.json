@@ -1,0 +1,18 @@
+{
+  "instance": "hard-00028",
+  "unfixed_bug": "mod_sign",
+  "unfixed_feature": "modulo",
+  "partial_reward": 0.8333,
+  "partial_failing_groups": [
+    "modulo"
+  ],
+  "failure_is_isolated_to_the_unfixed_feature": true,
+  "gold_passes_that_group": true,
+  "gold_reward": 1.0,
+  "concrete_failure": {
+    "program": "23%(0-10)",
+    "got": "43",
+    "expected": "3"
+  },
+  "verdict": "the failing group is exactly the unfixed bug's feature, and the gold fix passes it -> a genuine capability gap, not a verifier defect"
+}
